@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from researchflow.app.service import ResearchFlowService
+from researchflow.runtime.session import SessionStore
 from researchflow.tools.base import Tool, tool_parameters
 from researchflow.tools.context import ToolContext
 from researchflow.tools.schema import StringSchema, tool_parameters_schema
@@ -39,7 +40,12 @@ class CreateResearchPlanTool(_ResearchFlowTool):
     description = "Create a ResearchFlow plan and persisted task state."
 
     async def execute(self, topic: str, **_: Any) -> dict[str, Any]:
-        return self._service.create_research_plan(topic)
+        result = self._service.create_research_plan(topic)
+        if self.ctx is not None and "task_id" in result:
+            SessionStore(self.ctx.workspace, self.ctx.user_id, self.ctx.session_id).set_active_task_id(
+                result["task_id"]
+            )
+        return result
 
 
 @tool_parameters(

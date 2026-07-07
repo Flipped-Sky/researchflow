@@ -41,7 +41,13 @@ class OpenAICompatProvider(LLMProvider):
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
         async with httpx.AsyncClient(timeout=self.timeout) as client:
             response = await client.post(f"{self.base_url}/chat/completions", headers=headers, json=payload)
-            response.raise_for_status()
+            try:
+                response.raise_for_status()
+            except httpx.HTTPStatusError as exc:
+                body = response.text[:1000]
+                raise RuntimeError(
+                    f"Provider request failed: {response.status_code} {response.reason_phrase}; {body}"
+                ) from exc
         data = response.json()
         choice = data["choices"][0]
         message = choice.get("message", {})

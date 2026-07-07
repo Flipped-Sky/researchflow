@@ -1,0 +1,401 @@
+:root {
+  color: #1f2937;
+  background: #f7f8fa;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  align-items: center;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  height: 72px;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.topbar h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.topbar p {
+  color: #6b7280;
+  margin: 4px 0 0;
+}
+
+.runtime-pill {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  color: #1d4ed8;
+  padding: 7px 12px;
+}
+
+.error-strip {
+  background: #fef2f2;
+  border-bottom: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 10px 24px;
+}
+
+.workspace {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: 280px minmax(420px, 1fr) 420px;
+  height: calc(100vh - 72px);
+}
+
+.task-sidebar,
+.chat-panel,
+.inspector-panel {
+  background: #ffffff;
+  min-height: 0;
+}
+
+.task-sidebar {
+  border-right: 1px solid #e5e7eb;
+  overflow: auto;
+  padding: 18px;
+}
+
+.panel-section {
+  margin-bottom: 24px;
+}
+
+.panel-section h2 {
+  font-size: 13px;
+  letter-spacing: 0;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.current-task {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.task-title {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.task-meta,
+.muted {
+  color: #6b7280;
+}
+
+.metric-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 14px;
+}
+
+.metric-grid span {
+  align-items: center;
+  background: #f9fafb;
+  border-radius: 6px;
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  padding: 8px;
+}
+
+.task-item {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  display: block;
+  margin-bottom: 10px;
+  padding: 12px;
+  text-align: left;
+  width: 100%;
+}
+
+.task-item.active {
+  border-color: #2563eb;
+  box-shadow: inset 3px 0 0 #2563eb;
+}
+
+.task-item span {
+  display: block;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.task-item small {
+  color: #6b7280;
+}
+
+.chat-panel {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+}
+
+.chat-stream {
+  overflow: auto;
+  padding: 24px;
+}
+
+.empty-state {
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  color: #475569;
+  margin: 48px auto;
+  max-width: 420px;
+  padding: 28px;
+  text-align: center;
+}
+
+.message {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  max-width: 760px;
+  padding: 14px;
+  white-space: pre-wrap;
+}
+
+.message.user {
+  background: #eff6ff;
+  margin-left: auto;
+}
+
+.message.assistant {
+  background: #ffffff;
+}
+
+.message.pending {
+  color: #475569;
+}
+
+.typing-dot {
+  animation: pulse 1s infinite ease-in-out;
+  background: #2563eb;
+  border-radius: 999px;
+  display: inline-block;
+  height: 7px;
+  margin-right: 5px;
+  width: 7px;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.pending-text {
+  margin-left: 7px;
+}
+
+@keyframes pulse {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.message-role {
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.composer {
+  border-top: 1px solid #e5e7eb;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 44px;
+  padding: 16px;
+}
+
+.composer textarea,
+.memory-search input {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  padding: 11px 12px;
+  resize: none;
+}
+
+.composer button,
+.memory-search button {
+  align-items: center;
+  background: #2563eb;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+}
+
+.composer button:disabled,
+.memory-search button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.inspector-panel {
+  border-left: 1px solid #e5e7eb;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+
+.tabs {
+  border-bottom: 1px solid #e5e7eb;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.tab {
+  background: #ffffff;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  padding: 14px 8px;
+  text-transform: capitalize;
+}
+
+.tab.active {
+  border-color: #2563eb;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.tab-body {
+  overflow: auto;
+  padding: 18px;
+}
+
+.markdown-preview {
+  line-height: 1.6;
+}
+
+.markdown-preview table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.markdown-preview th,
+.markdown-preview td {
+  border: 1px solid #e5e7eb;
+  padding: 8px;
+}
+
+.source-item,
+.trace-item,
+.memory-result {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  padding: 12px;
+}
+
+.source-item h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.source-item a {
+  color: #2563eb;
+  word-break: break-all;
+}
+
+.source-eval {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.source-eval span {
+  background: #f3f4f6;
+  border-radius: 999px;
+  padding: 5px 8px;
+}
+
+.memory-search {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 40px;
+  margin-bottom: 14px;
+}
+
+.memory-result {
+  background: #ffffff;
+  cursor: pointer;
+  display: block;
+  text-align: left;
+  width: 100%;
+}
+
+.memory-result span,
+.memory-result small {
+  color: #6b7280;
+  display: block;
+}
+
+.memory-content,
+.trace-item pre {
+  background: #0f172a;
+  border-radius: 8px;
+  color: #e2e8f0;
+  overflow: auto;
+  padding: 12px;
+  white-space: pre-wrap;
+}
+
+.trace-head {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.trace-head time {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .workspace {
+    grid-template-columns: 240px 1fr;
+  }
+
+  .inspector-panel {
+    display: none;
+  }
+}

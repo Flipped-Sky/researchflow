@@ -18,4 +18,6 @@ def test_reporter_generates_markdown():
     markdown = report_to_markdown(report)
 
     assert report.comparison_table
-    assert "## Sources" in markdown
+    assert report.title == "AI 调研报告"
+    assert "## 摘要" in markdown
+    assert "## 来源列表" in markdown

@@ -10,7 +10,7 @@ from researchflow.providers.base import LLMProvider
 from researchflow.runtime.context import build_messages
 from researchflow.runtime.memory import UserMemory
 from researchflow.runtime.runner import AgentRunResult, AgentRunner
-from researchflow.runtime.session import SessionStore
+from researchflow.runtime.session import SimpleSessionSummarizer, SessionStore
 from researchflow.tools.context import ToolContext
 from researchflow.tools.loader import ToolLoader
 from researchflow.tools.registry import ToolRegistry
@@ -36,8 +36,8 @@ class AgentLoop:
     ) -> AgentRunResult:
         session = SessionStore(self.config.workspace, user_id, session_id)
         memory = UserMemory(self.config.workspace, user_id)
-        history = session.load(limit=40)
-        messages = build_messages(user_input=user_input, history=history, memory=memory)
+        await session.compact_if_needed(SimpleSessionSummarizer())
+        messages = build_messages(user_input=user_input, session=session, memory=memory)
         tools = self.build_tools(user_id=user_id, session_id=session_id)
         result = await AgentRunner(self.provider).run(
             messages=messages,
@@ -49,4 +49,6 @@ class AgentLoop:
         session.append({"role": "user", "content": user_input})
         for message in result.messages[len(messages):]:
             session.append(message)
+        await session.flush_recent_to_daily_memory()
+        await session.compact_if_needed(SimpleSessionSummarizer())
         return result
